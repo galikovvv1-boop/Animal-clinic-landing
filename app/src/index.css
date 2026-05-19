@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --fern-green: #4C956C;
+    --pale-moss: #D7E4CC;
+    --golden-honey: #F2C94C;
+    --warm-white: #FDFBF7;
+    --warm-stone: #A09B8C;
+    --deep-bark: #2C2420;
+    --terracotta: #D4665A;
+    --honey-dark: #E5B83D;
+    --pale-moss-dark: #B8C9AA;
+
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 150 32% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 150 32% 45%;
+    --radius: 0.75rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--warm-white);
+    color: var(--deep-bark);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    word-break: keep-all;
+  }
+
+  ::selection {
+    background: var(--fern-green);
+    color: var(--warm-white);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    height: 52px;
+    padding: 0 36px;
+    background: var(--golden-honey);
+    color: var(--deep-bark);
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 12px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--honey-dark);
+    transform: scale(1.03);
+    box-shadow: 0 4px 16px rgba(242, 201, 76, 0.3);
+  }
+
+  .btn-ghost {
+    height: 52px;
+    padding: 0 36px;
+    background: transparent;
+    color: var(--fern-green);
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 12px;
+    border: 2px solid var(--fern-green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-ghost:hover {
+    background: var(--fern-green);
+    color: var(--warm-white);
+  }
+}
+
+/* Blob floating animations */
+@keyframes floatBlob1 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes floatBlob2 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(20px); }
+}
+
+/* Emergency pulse animation */
+@keyframes emergencyPulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.15;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Page load background transition */
+@keyframes bgFadeIn {
+  from { background-color: #F0EDE6; }
+  to { background-color: var(--warm-white); }
+}
+
+body {
+  animation: bgFadeIn 0.6s ease forwards;
+}
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
